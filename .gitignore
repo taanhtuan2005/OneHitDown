@@ -44,3 +44,7 @@ Backups_Local/
 # Python (script thiet ke trong Tools/)
 __pycache__/
 *.py[cod]
+
+# Tai lieu thiet ke ca nhan (khong dua len repo)
+Docs/design5.doc
+Docs/design5.docx
