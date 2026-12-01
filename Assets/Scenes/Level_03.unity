@@ -22671,6 +22671,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1846138773}
     m_Modifications:
+    - target: {fileID: 377022444626212483, guid: f3bb80ba4d9caac43851644ad6e7ef9d, type: 3}
+      propertyPath: isPermanentInRun
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 649402172045973690, guid: f3bb80ba4d9caac43851644ad6e7ef9d, type: 3}
       propertyPath: m_Name
       value: P3_FallingPlatform_Berry2
@@ -25203,7 +25207,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8481391821173250928, guid: 97b7c9e51b9034f42b2e4419640d7538, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.25
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8481391821173250928, guid: 97b7c9e51b9034f42b2e4419640d7538, type: 3}
       propertyPath: m_LocalPosition.z

@@ -335,7 +335,7 @@ namespace OneHitDown.EditorTools
             int playerLayer = ResolveLayer("Player", 9);
             int groundLayer = ResolveLayer("Ground", 8);
 
-            // 1. Build Player1.prefab
+            // 1. Build Player1.prefab (sortingOrder 7 > Player2 = 6 để tránh nhấp nháy khi đứng cạnh/chồng nhau)
             BuildSinglePlayerPrefab(
                 "Player1",
                 PlayerType.Player1,
@@ -347,7 +347,8 @@ namespace OneHitDown.EditorTools
                 appearingVfx,
                 disappearingVfx,
                 playerLayer,
-                groundLayer
+                groundLayer,
+                sortingOrder: 7
             );
 
             // 2. Build Player2.prefab
@@ -362,7 +363,8 @@ namespace OneHitDown.EditorTools
                 appearingVfx,
                 disappearingVfx,
                 playerLayer,
-                groundLayer
+                groundLayer,
+                sortingOrder: 6
             );
         }
 
@@ -377,7 +379,8 @@ namespace OneHitDown.EditorTools
             GameObject appearingVfx,
             GameObject disappearingVfx,
             int playerLayer,
-            int groundLayer)
+            int groundLayer,
+            int sortingOrder)
         {
             GameObject root = new GameObject(prefabName);
             try
@@ -388,7 +391,7 @@ namespace OneHitDown.EditorTools
                 // 1. SpriteRenderer
                 SpriteRenderer sr = root.AddComponent<SpriteRenderer>();
                 sr.sprite = defaultSprite;
-                sr.sortingOrder = 5;
+                sr.sortingOrder = sortingOrder;
 
                 // 2. Animator
                 Animator anim = root.AddComponent<Animator>();
