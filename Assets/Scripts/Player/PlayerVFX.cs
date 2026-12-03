@@ -14,7 +14,8 @@ namespace OneHitDown.Player
         [SerializeField] private Transform groundShadow; // Child GameObject chứa SpriteRenderer hiển thị Shadow.png
         [SerializeField] private float shadowMaxDistance = 3f; // Khoảng cách tối đa raycast xuống mặt đất
         [SerializeField] private LayerMask groundLayer; // Layer Ground (8) để raycast bóng đổ
-        [SerializeField] private Vector2 shadowScaleRange = new Vector2(0.6f, 1.2f); // Min/Max tỷ lệ co giãn bóng đổ
+        [SerializeField] private Vector2 shadowScaleRange = new Vector2(0.4f, 0.85f); // Min/Max bề ngang bóng đổ
+        [SerializeField] private float shadowHeightScale = 0.25f; // Chiều cao bóng dẹt sát mặt sàn
 
         [Header("Hiệu ứng Xuất hiện/Biến mất (96×96)")]
         [SerializeField] private GameObject appearingVfxPrefab; // Prefab Appearing (96x96).png — 7 frames, 20 FPS, tự hủy 0.35s
@@ -32,12 +33,12 @@ namespace OneHitDown.Player
 
             if (groundShadow != null)
             {
+                groundShadow.gameObject.SetActive(true);
                 shadowRenderer = groundShadow.GetComponent<SpriteRenderer>();
                 if (shadowRenderer != null)
                 {
                     shadowRenderer.enabled = false;
                 }
-                groundShadow.gameObject.SetActive(false);
             }
 
             // Mặc định layer Ground nếu chưa gán trong Inspector (Layer 8)
@@ -76,8 +77,17 @@ namespace OneHitDown.Player
         /// </summary>
         public void UpdateShadowRaycast()
         {
-            if (groundShadow == null || shadowRenderer == null || !groundShadow.gameObject.activeSelf)
+            if (groundShadow == null || shadowRenderer == null)
             {
+                return;
+            }
+
+            if (playerController != null && playerController.IsDead)
+            {
+                if (shadowRenderer.enabled)
+                {
+                    shadowRenderer.enabled = false;
+                }
                 return;
             }
 
@@ -87,13 +97,13 @@ namespace OneHitDown.Player
             if (hit.collider != null)
             {
                 // Đặt bóng đổ sát mặt đất
-                groundShadow.position = new Vector3(hit.point.x, hit.point.y + 0.05f, groundShadow.position.z);
+                groundShadow.position = new Vector3(hit.point.x, hit.point.y + 0.08f, groundShadow.position.z);
 
-                // Tính tỷ lệ co giãn: gần mặt đất = to, xa mặt đất = nhỏ
+                // Tính tỷ lệ co giãn: gần mặt đất = to, xa mặt đất = nhỏ (giữ dẹt theo trục Y)
                 float distance = hit.distance;
                 float t = Mathf.Clamp01(1f - (distance / shadowMaxDistance));
                 float scale = Mathf.Lerp(shadowScaleRange.x, shadowScaleRange.y, t);
-                groundShadow.localScale = Vector3.one * scale;
+                groundShadow.localScale = new Vector3(scale, shadowHeightScale, 1f);
 
                 // Hiển thị bóng đổ
                 if (!shadowRenderer.enabled)

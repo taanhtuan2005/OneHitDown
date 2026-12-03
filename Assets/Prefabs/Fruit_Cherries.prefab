@@ -146,3 +146,10 @@ MonoBehaviour:
   countsAsRelic: 0
   scoreValue: 100
   collectedVfxPrefab: {fileID: 0}
+  collectedFrames:
+  - {fileID: -4801923697170587870, guid: 6e381adbd689d2e4e9f19b2093ead413, type: 3}
+  - {fileID: -8008818501793099674, guid: 6e381adbd689d2e4e9f19b2093ead413, type: 3}
+  - {fileID: -5647853031727683852, guid: 6e381adbd689d2e4e9f19b2093ead413, type: 3}
+  - {fileID: 6868876828740441722, guid: 6e381adbd689d2e4e9f19b2093ead413, type: 3}
+  - {fileID: -3443555461527096104, guid: 6e381adbd689d2e4e9f19b2093ead413, type: 3}
+  collectedFrameDuration: 0.05
