@@ -801,15 +801,15 @@ namespace OneHitDown.EditorTools
 
         private static void BuildModule3Gadgets(Transform parent)
         {
-            // 1. ĐỆM LÒ XO TRAMPOLINE (Phần 2: X = 70.5, Y = 4.25, bật lên vách Y = 6)
+            // 1. ĐỆM LÒ XO TRAMPOLINE (Phần 2: X = 70.5, Y = 4.0 khớp mặt trên P2_TrampolineLedge, bật lên vách Y = 6)
             GameObject trampGo = InstantiatePrefab("Trampoline", parent);
             if (trampGo != null)
             {
                 trampGo.name = "P2_Trampoline_To_P3";
-                trampGo.transform.position = new Vector3(70.5f, 4.25f, 0f);
+                trampGo.transform.position = new Vector3(70.5f, 4.0f, 0f);
             }
 
-            // 2. BỆ ĐÁ SỤP FALLING PLATFORM (Phần 1: 2 bệ lên Dâu Tây #1; Phần 3: 1 bệ dưới Dâu Tây #2)
+            // 2. BỆ ĐÁ SỤP FALLING PLATFORM (Phần 1: 2 bệ lên Dâu Tây #1; Phần 3: 1 bệ tự hồi sau 3s dưới Dâu Tây #2)
             GameObject fp1 = InstantiatePrefab("FallingPlatform", parent);
             if (fp1 != null)
             {
@@ -829,6 +829,15 @@ namespace OneHitDown.EditorTools
             {
                 fp3.name = "P3_FallingPlatform_Berry2";
                 fp3.transform.position = new Vector3(114.0f, 10.0f, 0f);
+
+                // Cho phép tự hồi sau respawnDuration (3s) để người chơi lỡ hụt dâu hoặc chơi 2P vẫn quay lại lấy được
+                FallingPlatform fp3Comp = fp3.GetComponent<FallingPlatform>();
+                if (fp3Comp != null)
+                {
+                    SerializedObject so = new SerializedObject(fp3Comp);
+                    so.FindProperty("isPermanentInRun").boolValue = false;
+                    so.ApplyModifiedProperties();
+                }
             }
 
             // 3. CỐI XAY GIÓ NGANG FANTRAP (Phần 4: cặp quạt gắn trên trụ thép X = 120.3, Y = 9.5 & 11.0 thổi sang phải)
