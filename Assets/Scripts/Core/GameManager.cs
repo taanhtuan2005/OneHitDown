@@ -378,7 +378,8 @@ namespace OneHitDown.Core
 
             FreezePlayersForCelebration();
 
-            if (audioManager != null) { audioManager.PlayJingle(VictoryJingle); }
+            AudioManager audio = ResolveAudioManager();
+            if (audio != null) { audio.PlayJingle(VictoryJingle); }
 
             if (currentLevel < LevelScenes.Length)
             {
@@ -654,14 +655,21 @@ namespace OneHitDown.Core
             Debug.LogWarning($"[GameManager] Scene '{target}' chưa có trong Build Settings — bỏ qua lệnh chuyển màn.", this);
         }
 
+        private AudioManager ResolveAudioManager()
+        {
+            return AudioManager.Instance != null ? AudioManager.Instance : audioManager;
+        }
+
         private void PlaySfx(string clipName)
         {
-            if (audioManager != null) { audioManager.PlaySFX(clipName); }
+            AudioManager audio = ResolveAudioManager();
+            if (audio != null) { audio.PlaySFX(clipName); }
         }
 
         private void PlayBgm(int levelIndex)
         {
-            if (audioManager != null) { audioManager.PlayLevelBGM(levelIndex); }
+            AudioManager audio = ResolveAudioManager();
+            if (audio != null) { audio.PlayLevelBGM(levelIndex); }
         }
 
 #if UNITY_EDITOR
