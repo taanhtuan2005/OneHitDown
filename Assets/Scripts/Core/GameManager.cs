@@ -37,7 +37,9 @@ namespace OneHitDown.Core
         private static readonly string[] LevelScenes =
             { "Level_01", "Level_02", "Level_03", "Level_04", "Level_05" };
 
+#if UNITY_EDITOR
         private static readonly float[] TimeScaleSteps = { 1f, 0.5f, 1.5f };
+#endif
 
         [Header("Tham chiếu Scene")]
         [SerializeField] private LevelStartPoint startPoint;   // Bệ xuất phát đầu màn
@@ -64,12 +66,18 @@ namespace OneHitDown.Core
 
         private readonly List<PlayerController> activePlayers = new();
         private IResettable[] resettables = Array.Empty<IResettable>();
-        private Collider2D[] sceneColliders;   // Cache cho phím H
         private Coroutine respawnRoutine;
 
-        private int collectedRelics, totalScore, deathCount, timeScaleStep;
+        private int collectedRelics, totalScore, deathCount;
         private float elapsedTime;
-        private bool isGodMode, isResetting, showHitboxes, isLevelCompleted;
+        private bool isGodMode = false;
+        private bool isResetting, isLevelCompleted;
+
+#if UNITY_EDITOR
+        private Collider2D[] sceneColliders;   // Cache cho phím H (chỉ trong Editor)
+        private int timeScaleStep;
+        private bool showHitboxes;
+#endif
         private Coroutine stageClearRoutine;
         private GameObject stageClearOverlay;
         private GameObject grandVictoryOverlay;
@@ -117,8 +125,10 @@ namespace OneHitDown.Core
 
             SpawnPlayers();
 
-            // Quét sau khi sinh nhân vật để phím H thấy cả Hitbox của Player1/Player2.
+#if UNITY_EDITOR
+            // Quét sau khi sinh nhân vật để phím H thấy cả Hitbox của Player1/Player2 (chỉ trong Editor).
             sceneColliders = FindObjectsByType<Collider2D>(FindObjectsSortMode.None);
+#endif
         }
 
         // AudioManager có DefaultExecutionOrder(-90) nên chỉ sẵn sàng từ Start của GameManager.
@@ -197,7 +207,7 @@ namespace OneHitDown.Core
 
         #endregion
 
-        #region Phím tắt: R / ESC-P / G / H / T / 1..5
+        #region Phím tắt: R / ESC-P (người chơi) & G / H / T / 1..5 (chỉ Editor)
 
         private void HandleHotkeys()
         {
@@ -220,19 +230,20 @@ namespace OneHitDown.Core
                 if (pauseMenu != null) { pauseMenu.TogglePause(); }   // ESC/P: bảng tạm dừng
             }
 
+#if UNITY_EDITOR
             if (keyboard.gKey.wasPressedThisFrame)
             {
-                isGodMode = !isGodMode;                              // G: chết không tính lượt
+                isGodMode = !isGodMode;                              // G: chết không tính lượt (chỉ Editor)
             }
 
             if (keyboard.hKey.wasPressedThisFrame)
             {
-                showHitboxes = !showHitboxes;                        // H: khung Hitbox
+                showHitboxes = !showHitboxes;                        // H: khung Hitbox (chỉ Editor)
             }
 
             if (keyboard.tKey.wasPressedThisFrame && (pauseMenu == null || !pauseMenu.IsPaused))
             {
-                timeScaleStep = (timeScaleStep + 1) % TimeScaleSteps.Length;   // T: 1x → 0.5x → 1.5x
+                timeScaleStep = (timeScaleStep + 1) % TimeScaleSteps.Length;   // T: 1x → 0.5x → 1.5x (chỉ Editor)
                 Time.timeScale = TimeScaleSteps[timeScaleStep];
             }
 
@@ -240,10 +251,11 @@ namespace OneHitDown.Core
             {
                 if (keyboard[UnityEngine.InputSystem.Key.Digit1 + i].wasPressedThisFrame)
                 {
-                    LoadSceneOrMenu(i + 1);                          // 1..5: nhảy sang Level_01..05
+                    LoadSceneOrMenu(i + 1);                          // 1..5: nhảy sang Level_01..05 (chỉ Editor)
                     break;
                 }
             }
+#endif
 #endif
         }
 

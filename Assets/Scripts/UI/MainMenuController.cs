@@ -600,7 +600,7 @@ namespace OneHitDown.UI
                 "<color=#00F0FF>[1P SOLO]</color>  Di chuyển: A/D hoặc Mũi tên  |  Nhảy / Nhảy đôi: W, Space, Lên\n" +
                 "<color=#FF9500>[2P CO-OP]</color> P1: A / D / W / Space  |  P2: Mũi tên Trái / Phải / Lên (Dây Xích 64px)\n\n" +
                 "<color=#FFDE00>[LUẬT CHƠI]</color> Nhặt đủ 3 Cổ Vật mở Cổng Thần. Một người chết -> cả đội hồi sinh đầu màn!\n" +
-                "<color=#AAFFAA>[PHÍM TẮT]</color>  R: Chơi lại  |  ESC / P: Tạm dừng  |  G: God Mode  |  1..5: Đổi màn nhanh";
+                "<color=#AAFFAA>[PHÍM TẮT]</color>  R: Chơi lại  |  ESC / P: Tạm dừng";
 
             CreateTmpText("GuideContent", guideBox, Vector2.zero, new Vector2(854f, 198f),
                 guideText, 20f, new Color(0.90f, 0.92f, 0.98f, 1f), TextAlignmentOptions.Left);

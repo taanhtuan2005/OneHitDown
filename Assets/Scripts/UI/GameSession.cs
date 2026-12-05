@@ -144,13 +144,6 @@ namespace OneHitDown.UI
             PlayerPrefs.Save();
         }
 
-        /// <summary>Mỗi lần khởi động game mới: chỉ mở Màn 1, khóa Màn 2..5.</summary>
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        private static void InitializeFreshSessionOnStartup()
-        {
-            ResetAllProgress();
-        }
-
         /// <summary>Đặt lại tiến độ mở khóa về Màn 1 và xóa trạng thái tạm dừng.</summary>
         public static void ResetAllProgress()
         {
